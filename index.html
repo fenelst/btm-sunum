@@ -2,7 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#03040a">
 <title>Bilim ve Teknoloji Merkezi 2027</title>
 <meta name="claude:search" content="Bursa Çekirge Teras Bilim ve Teknoloji Merkezi için 3D, sinematik ve interaktif yönetim sunumu. Kamera binanın etrafında döner, odalara tek tek yaklaşır ve her içerik paketini anlatır; sunum, içerik tasarımı için fikir projesi alınmasını önerir. Konuşma notları, otomatik oynatma ve seçenek karşılaştırması içerir.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -378,13 +380,31 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 #lb p{margin-top:12px;color:#d6dcf5;text-align:center}
 #lb button{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;height:44px;padding:0 18px}
 @media(max-width:700px){#ttl{display:none}}
+#auto b{font-weight:400}
+@media(max-width:600px){
+ #bar{flex-wrap:wrap;gap:6px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+ #dots{order:-1;flex:1 1 100%;height:16px}#dots button{height:16px}
+ #bar button{min-width:44px;height:42px;padding:0 12px}
+ #auto span{display:none}
+ #nbtn{margin-left:auto}
+ #stage{padding:calc(14px + env(safe-area-inset-top)) 12px calc(104px + env(safe-area-inset-bottom))}
+ .card{padding:16px;border-radius:18px}
+ .card h2{font-size:22px}
+ .tline{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px}.tline::before{display:block!important;top:31px}
+ .tline button span{font-size:10.5px}.tline button b{font-size:11px}
+ #c-kapak h1{font-size:clamp(40px,11.5vw,56px)}
+ #notes{bottom:calc(110px + env(safe-area-inset-bottom));font-size:15px}
+ #gx{padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+ #gstrip button{flex-basis:84px;height:58px}
+ #lbls span{font-size:11px;padding:2px 7px}
+}
 </style>
 <nav id="bar" aria-label="Sunum gezinme">
   <button id="prev" aria-label="Önceki bölüm">←</button>
   <button id="next" aria-label="Sonraki bölüm">→</button>
   <span id="ttl"></span>
   <div id="dots"></div>
-  <button id="auto" aria-pressed="false" title="Otomatik oynat">▶ Otomatik</button>
+  <button id="auto" aria-pressed="false" title="Otomatik oynat"><b>▶</b><span> Otomatik</span></button>
   <button id="mus" aria-pressed="false" title="Arka plan müziği (M)" aria-label="Arka plan müziği">♪</button>
   <button id="nbtn" aria-pressed="false" title="Konuşma notları (N)">Notlar</button>
   <button id="fs" aria-label="Tam ekran">⛶</button>
@@ -519,7 +539,7 @@ const cam={t:[0,0,0],d:120,yaw:-.7,pitch:.5},tgt={...cam,t:[0,0,0]};
 let spin=0,drag=0,mouse=[0,0];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
 let B;
-const basis=()=>{const y=cam.yaw+drag,p=cam.pitch;const pos=[cam.t[0]+cam.d*Math.cos(p)*Math.sin(y),cam.t[1]+cam.d*Math.sin(p),cam.t[2]+cam.d*Math.cos(p)*Math.cos(y)];const f=nrm(sub(cam.t,pos)),r=nrm(cross(f,[0,1,0])),u=cross(r,f);const sh=W<820?-H*.18:0;B={pos,f,r,u,fl:Math.min(W,H*1.6)*.9,cx:W/2+(W>820?offX:0),cy:H/2+sh}};
+const basis=()=>{const y=cam.yaw+drag,p=cam.pitch;const pos=[cam.t[0]+cam.d*Math.cos(p)*Math.sin(y),cam.t[1]+cam.d*Math.sin(p),cam.t[2]+cam.d*Math.cos(p)*Math.cos(y)];const f=nrm(sub(cam.t,pos)),r=nrm(cross(f,[0,1,0])),u=cross(r,f);const port=W<820&&H>W;const sh=W<820?(port?-H*.24:-H*.18):0;B={pos,f,r,u,fl:port?Math.max(W*1.05,H*.5):Math.min(W,H*1.6)*.9,cx:W/2+(W>820?offX:0),cy:H/2+sh}};
 let offX=0,offXT=0;
 const pr=p=>{const v=sub(p,B.pos),z=dot(v,B.f);if(z<.5)return null;return[B.cx+dot(v,B.r)/z*B.fl,B.cy-dot(v,B.u)/z*B.fl,z]};
 const hex=(c,a)=>{const n=parseInt(c.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -605,7 +625,7 @@ const LB=$('#lbls');
 const lbl=[...PK.map(p=>({id:p.id,t:p.n,c:p.c,pos:()=>{const c=zc(p.id);return[c[0],p.id==='p4'?DR*dome.h+2:5,c[2]]}})),{id:'g',t:'Arka bahçe',c:'#6ee6a0',pos:()=>{const c=P(1110,905);return[c[0],.2,c[1]]}},{id:'f',t:'Ön bahçe',c:'#6ee6a0',pos:()=>{const c=P(250,760);return[c[0],.2,c[1]]}},...Z.map((z,i)=>({id:'z'+i,t:z[0],sm:1,c:z[2]?PK[PI[z[2]]].c:'#8fb5a6',pos:()=>{const c=P(...cen(z[1]));return[c[0],zs[i].h+(z[0]==='Planetaryum'?DR*dome.h+.5:.3),c[1]]}}))];
 LB.innerHTML=lbl.map(l=>`<span data-id="${l.id}" style="border-color:${hex(l.c,.6)}${l.sm?';font-size:11.5px;padding:2px 7px':''}"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${l.c};margin-right:6px"></i>${l.t}</span>`).join('');
 function labels(){lbl.forEach((l,i)=>{const el=LB.children[i],p=pr(l.pos());let vis=false;
- if(l.id[0]==='z'){vis=mode==='fonk';if(!p){el.style.opacity=0;return}el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.style.opacity=vis?1:0;return}
+ if(l.id[0]==='z'){vis=mode==='fonk'&&W>600;if(!p){el.style.opacity=0;return}el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.style.opacity=vis?1:0;return}
  if(l.id==='g'||l.id==='f')vis=['c-mekan','c-fonk','c-p4'].includes(curId);
  else vis=(mode===l.id)||(['all','model'].includes(mode)&&curId!=='c-kapak'&&curId!=='c-sergi'&&curId!=='c-hedef'&&curId!=='c-karar'&&W>900&&l.id!=='p6');
  if(mode==='model'&&modelSel==='butun'&&l.id.startsWith('p'))vis=false;
@@ -672,7 +692,7 @@ let cur=0;
 $('#dots').innerHTML=CH.map((c,i)=>`<button data-i="${i}" title="${c.dataset.t}" aria-label="${i+1}. ${c.dataset.t}"></button>`).join('');
 $('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 // kartı kaydırmasız sığdır
-function fitCard(ch){const c=ch.querySelector('.card');if(!c)return;c.style.transform='none';const nat=c.offsetHeight,av=innerWidth<820?innerHeight*.62:innerHeight-118;const k=Math.max(innerWidth<820?.4:.55,Math.min(1,av/nat));c.style.transform=k<1?`scale(${k})`:''}
+function fitCard(ch){const c=ch.querySelector('.card');if(!c)return;c.style.transform='none';const nat=c.offsetHeight,av=innerWidth<820?Math.min(innerHeight*.64,innerHeight-130):innerHeight-118;const k=Math.max(innerWidth<820?.4:.55,Math.min(1,av/nat));c.style.transform=k<1?`scale(${k})`:''}
 addEventListener('resize',()=>{const ch=CH[cur];if(ch)fitCard(ch)});
 function go(i){i=Math.max(0,Math.min(CH.length-1,i));const old=CH[cur];cur=i;const ch=CH[i];curId=ch.id;
  CH.forEach(c=>{if(c!==ch){c.classList.remove('on','pre');c.style.display=''}});
@@ -711,8 +731,8 @@ $('#nbtn').onclick=toggleNotes;
 $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 // auto play
 let auto=false,timer;
-function schedule(){clearTimeout(timer);if(!auto)return;const ms=CH[cur].id==='c-sergi'?14000:CH[cur].id==='c-rota'?12000:CH[cur].id.startsWith('c-p')?11000:9000;timer=setTimeout(()=>{if($('#gx').classList.contains('on')||$('#lb').classList.contains('on'))return;if(cur<CH.length-1)go(cur+1);else{auto=false;$('#auto').setAttribute('aria-pressed',false);$('#auto').textContent='▶ Otomatik'}},ms)}
-$('#auto').onclick=()=>{auto=!auto;$('#auto').setAttribute('aria-pressed',auto);$('#auto').textContent=auto?'❚❚ Duraklat':'▶ Otomatik';schedule()};
+function schedule(){clearTimeout(timer);if(!auto)return;const ms=CH[cur].id==='c-sergi'?14000:CH[cur].id==='c-rota'?12000:CH[cur].id.startsWith('c-p')?11000:9000;timer=setTimeout(()=>{if($('#gx').classList.contains('on')||$('#lb').classList.contains('on'))return;if(cur<CH.length-1)go(cur+1);else{auto=false;$('#auto').setAttribute('aria-pressed',false);$('#auto').innerHTML='<b>▶</b><span> Otomatik</span>'}},ms)}
+$('#auto').onclick=()=>{auto=!auto;$('#auto').setAttribute('aria-pressed',auto);$('#auto').innerHTML=auto?'<b>❚❚</b><span> Duraklat</span>':'<b>▶</b><span> Otomatik</span>';schedule()};
 // ---------- müzik ----------
 const bgm=$('#bgm'),VOL=.03;let musOn=false,musUser=null,fadeT;
 const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const st=bgm.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{bgm.volume=st+(v-st)*k}catch(e){}if(k>=1){clearInterval(fadeT);done&&done()}},50)};
@@ -727,7 +747,7 @@ const h=location.hash.slice(1),hi=CH.findIndex(c=>c.id===h);
 const st=hi>=0?hi:0;const c0=CAM[CH[st].id];cam.t=[...c0.t];cam.d=c0.d+(st?40:0);cam.yaw=c0.yaw-(st?.8:0);cam.pitch=c0.pitch;tgt.t=[...c0.t];tgt.d=c0.d;tgt.yaw=c0.yaw;tgt.pitch=c0.pitch;
 go(st);requestAnimationFrame(loop);
 // Başla: müziği aç, otomatik akışı başlat
-$('#startbtn').onclick=()=>{musUser=true;musStart();auto=true;$('#auto').setAttribute('aria-pressed',true);$('#auto').textContent='❚❚ Duraklat';go(1)};
+$('#startbtn').onclick=()=>{musUser=true;musStart();auto=true;$('#auto').setAttribute('aria-pressed',true);$('#auto').innerHTML='<b>❚❚</b><span> Duraklat</span>';go(1)};
 }
 </script>
 </body>
