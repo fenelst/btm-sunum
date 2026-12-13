@@ -122,6 +122,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 <section class="ch" id="c-fonk" data-t="Alanlar ve fonksiyonlar">
   <div class="card left">
     <p class="kick"><b>Konsept ve tasarım yaklaşımı</b><span>Fonksiyonlar</span></p>
+    <p style="font-size:clamp(17px,1.5vw,20px);font-weight:500;color:#a9bdff;margin:0">Vizyon: izleyen değil, deneyimleyen ziyaretçi.</p>
     <h2>12 alan, 1.910 m²</h2>
     <p class="lead" style="font-size:15px">Planetaryum arka bahçede; diğer 11 alan bina içinde.</p>
     <p class="kick">Ziyaretçi alanları · 1.680 m²</p>
@@ -138,23 +139,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .shifts b{color:var(--glow);font-variant-numeric:tabular-nums;font-size:13px}
 </style>
 
-<section class="ch" id="c-vizyon" data-t="Vizyon">
-  <div class="right">
-  
-  <div class="card">
-    <p class="kick"><b>Vizyon</b></p>
-    <h2>İzleyen değil, deneyimleyen ziyaretçi</h2>
-    <p class="lead">Bilimi erişilebilir kılan, teknolojiyi deneyimleten, merakı keşfe dönüştüren yaşayan bir bilim ve inovasyon merkezi.</p>
-    <div class="shifts">
-      <div><b>01</b>Geleneksel bilim merkezinden deneyim merkezine</div>
-      <div><b>02</b>Eğlence, eğitim ve keşfin birleşmesi</div>
-      <div><b>03</b>Dijitalleşme ve yapay zekâ odaklı yaklaşım</div>
-      <div><b>04</b>Her yaş grubuna hitap eden öğrenme ortamı</div>
-    </div>
-    <p class="ex">Bu geçişlerin hiçbiri mekânla gelmez. Hepsi tasarlanmış içerik ister.</p>
-  </div>
-  </div>
-</section>
+
 
 <!-- 3 bursa -->
 <section class="ch" id="c-bursa" data-t="Bursa'nın bilimsel kimliği">
@@ -506,7 +491,7 @@ const CAM={
 PK.forEach(p=>CAM['c-'+p.id]={t:zc(p.id),...p.cam,mode:p.id});
 const NOTES={
  'c-kapak':"Kısa açılış: Çekirge Teras'taki bina ve bahçeler hazır. Bugün binayı değil, içine ne koyacağımızı konuşmak istiyoruz.",
- 'c-fonk':"Programda 12 alan var: yedisi ziyaretçi alanı, beşi destek alanı. 11'i bina içinde 1.710 m², planetaryum arka bahçede 200 m². Şimdi ziyaretçi alanlarını tek tek geziyoruz.",
+ 'c-fonk':"Vizyonumuz izleyen değil deneyimleyen ziyaretçi; bunun karşılığı bu 12 alanda. Programda 12 alan var: yedisi ziyaretçi alanı, beşi destek alanı. 11'i bina içinde 1.710 m², planetaryum arka bahçede 200 m². Şimdi ziyaretçi alanlarını tek tek geziyoruz.",
  'c-mekan':"Fiziki alanı biliyorsunuz; vurgu: alan boş, ziyaretçinin yaşayacağı hiçbir şey henüz tanımlı değil. Asıl iş şimdi başlıyor.",
  'c-vizyon':"Vizyonumuz izleyen değil deneyimleyen ziyaretçi. Bu bir mekân özelliği değil, içerik tasarımı sonucu.",
  'c-sergi':"Sergi kurgusunun ana fikri: Ulu Cami ve ipek yolundan Devrim'e, otomotiv şehri Bursa'dan Togg'a uzanan Bursa'nın ve Türk'ün bilim hikâyesi. Her alan bu hikâyenin bir bölümünü anlatır.",
