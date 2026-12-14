@@ -19,6 +19,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+(function(){if(!/vercel\.app$/.test(location.hostname))return;
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_CgHpB7PwRGApLCrmrPGBXCKzUecfxS44BhK6vZnHUMNv',{api_host:'https://eu.i.posthog.com',person_profiles:'always',autocapture:true,capture_pageview:true,capture_pageleave:true,enable_heatmaps:true,session_recording:{maskAllInputs:true}});
+try{var k=new URLSearchParams(location.search).get('k');if(k){k=k.slice(0,40);posthog.identify(k,{kisi:k});posthog.register({kisi:k})}}catch(_){}
+})();
+function T(n,p){try{window.posthog&&posthog.capture&&posthog.capture(n,p||{})}catch(_){}}
+</script>
 </head>
 <body>
 
@@ -96,6 +104,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
   <h1 style="margin-top:14px">Bilim ve Teknoloji Merkezi<small>Mekân hazır. Şimdi içeriği tasarlama zamanı.</small></h1>
   <div class="meta"><span>Bilim ve Teknoloji Şube Müdürlüğü</span><span>İçerik tasarımı için fikir projesi önerisi</span></div>
   <div class="row hint"><button class="btn" id="startbtn" style="min-height:52px;padding:0 28px;font-size:18px">▶ Başla</button></div>
+  <p style="margin:10px 0 0;font-size:11px;opacity:.55">Bu sayfa anonim kullanım istatistikleri toplar.</p>
 </section>
 
 <!-- 1 mekan hazir -->
@@ -484,9 +493,9 @@ pkgHost.outerHTML=PK.map((p,i)=>`<section class="ch" id="c-${p.id}" data-t="${p.
 $$('.thumbs:not(.gx)').forEach(t=>{t.innerHTML=t.dataset.imgs.split(';').map(s=>{const [f,c]=s.split('|');return `<button data-src="img/${f}.jpg" data-t="${c}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></button>`}).join('')});
 document.addEventListener('click',e=>{const gb=e.target.closest('.gx button');if(gb){openGal(gb.parentNode.dataset.p,+gb.dataset.k);return}const gd=e.target.closest('[data-gal]');if(gd){openGal(gd.dataset.gal,0);return}const b=e.target.closest('.thumbs button');if(b){$('#lbi').src=b.dataset.src;$('#lbt').textContent=b.dataset.t;$('#lb').classList.add('on')}const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
 let gp=null,gk=0;
-function openGal(pid,k){clearTimeout(timer);gp=pid;const p=PK[PI[pid]];$('#gx').style.setProperty('--c',p.c);$('#gk').innerHTML=`<span class="tag"><i style="background:${p.c}"></i>Paket ${PI[pid]+1}</span><span>Örnek çalışmalar</span>`;$('#gh').textContent=p.n;$('#gstrip').innerHTML=EX[pid].map((e,i)=>`<button data-i="${i}" aria-label="${e[1]}"><img src="img/${e[0]}.jpg" alt=""></button>`).join('');$('#gx').classList.add('on');showG(k)}
-function showG(k){const L=EX[gp];gk=(k+L.length)%L.length;const e=L[gk];const im=$('#gi');im.style.animation='none';im.offsetHeight;im.style.animation='';const vd=$('#gvid');if(e[3]){im.style.visibility='hidden';vd.style.display='block';vd.poster=`img/${e[0]}.jpg`;if(!vd.src.endsWith(`img/${e[0]}.mp4`))vd.src=`img/${e[0]}.mp4`;try{const pp=vd.play();if(pp&&pp.catch)pp.catch(()=>{})}catch(_){}}else{try{vd.pause()}catch(_){}vd.style.display='none';im.style.visibility='';im.src=`img/${e[0]}.jpg`;im.alt=e[1]}$('#gtx').innerHTML=`<p class="kick">${gk+1} / ${L.length}</p><h3>${e[1]}</h3><p>${e[2]}</p>`;$$('#gstrip button').forEach((b,i)=>b.classList.toggle('cur',i===gk));$$('#gstrip button')[gk].scrollIntoView({block:'nearest',inline:'center'})}
-$('#gp').onclick=()=>showG(gk-1);$('#gn').onclick=()=>showG(gk+1);$('#gxc').onclick=()=>{try{$('#gvid').pause()}catch(_){}$('#gx').classList.remove('on');schedule()};
+function openGal(pid,k){clearTimeout(timer);gp=pid;const p=PK[PI[pid]];T('ornekler_acildi',{paket:'Paket '+(PI[pid]+1),alan:p.n});$('#gx').style.setProperty('--c',p.c);$('#gk').innerHTML=`<span class="tag"><i style="background:${p.c}"></i>Paket ${PI[pid]+1}</span><span>Örnek çalışmalar</span>`;$('#gh').textContent=p.n;$('#gstrip').innerHTML=EX[pid].map((e,i)=>`<button data-i="${i}" aria-label="${e[1]}"><img src="img/${e[0]}.jpg" alt=""></button>`).join('');$('#gx').classList.add('on');showG(k)}
+function showG(k){const L=EX[gp];gk=(k+L.length)%L.length;const e=L[gk];T('ornek_goruntulendi',{paket:'Paket '+(PI[gp]+1),alan:PK[PI[gp]].n,ornek:e[1],video:!!e[3]});const im=$('#gi');im.style.animation='none';im.offsetHeight;im.style.animation='';const vd=$('#gvid');if(e[3]){im.style.visibility='hidden';vd.style.display='block';vd.poster=`img/${e[0]}.jpg`;if(!vd.src.endsWith(`img/${e[0]}.mp4`))vd.src=`img/${e[0]}.mp4`;try{const pp=vd.play();if(pp&&pp.catch)pp.catch(()=>{})}catch(_){}}else{try{vd.pause()}catch(_){}vd.style.display='none';im.style.visibility='';im.src=`img/${e[0]}.jpg`;im.alt=e[1]}$('#gtx').innerHTML=`<p class="kick">${gk+1} / ${L.length}</p><h3>${e[1]}</h3><p>${e[2]}</p>`;$$('#gstrip button').forEach((b,i)=>b.classList.toggle('cur',i===gk));$$('#gstrip button')[gk].scrollIntoView({block:'nearest',inline:'center'})}
+$('#gvid').addEventListener('play',()=>{const e=EX[gp]&&EX[gp][gk];if(e)T('video_oynatildi',{alan:PK[PI[gp]].n,ornek:e[1]})});$('#gp').onclick=()=>showG(gk-1);$('#gn').onclick=()=>showG(gk+1);$('#gxc').onclick=()=>{try{$('#gvid').pause()}catch(_){}$('#gx').classList.remove('on');schedule()};
 $('#gstrip').onclick=e=>{const b=e.target.closest('button');if(b)showG(+b.dataset.i)};
 $('#lbc').onclick=()=>{$('#lb').classList.remove('on');schedule()};$('#lb').onclick=e=>{if(e.target.id==='lb'){$('#lb').classList.remove('on');schedule()}};
 
@@ -694,7 +703,11 @@ $('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)}
 // kartı kaydırmasız sığdır
 function fitCard(ch){const c=ch.querySelector('.card');if(!c)return;c.style.transform='none';const nat=c.offsetHeight,av=innerWidth<820?Math.min(innerHeight*.64,innerHeight-130):innerHeight-118;const k=Math.max(innerWidth<820?.4:.55,Math.min(1,av/nat));c.style.transform=k<1?`scale(${k})`:''}
 addEventListener('resize',()=>{const ch=CH[cur];if(ch)fitCard(ch)});
-function go(i){i=Math.max(0,Math.min(CH.length-1,i));const old=CH[cur];cur=i;const ch=CH[i];curId=ch.id;
+let trkI=-1,trkT=0;function chTitle(c){const h=c.querySelector('h1,h2');return c.id==='c-kapak'?'Kapak':h?h.textContent.trim().slice(0,80):c.id}
+function trkLeave(){if(trkI<0)return;const c=CH[trkI];T('bolum_ayrildi',{bolum:c.id,bolum_adi:chTitle(c),sira:trkI+1,sure_sn:Math.round((Date.now()-trkT)/1000)})}
+function trkCh(i){if(i===trkI)return;trkLeave();trkI=i;trkT=Date.now();const c=CH[i];T('bolum_goruntulendi',{bolum:c.id,bolum_adi:chTitle(c),sira:i+1,otomatik:!!auto})}
+addEventListener('pagehide',trkLeave);document.addEventListener('visibilitychange',()=>{if(document.hidden)trkLeave();else if(trkI>=0)trkT=Date.now()});
+function go(i){i=Math.max(0,Math.min(CH.length-1,i));const old=CH[cur];cur=i;const ch=CH[i];curId=ch.id;trkCh(i);
  CH.forEach(c=>{if(c!==ch){c.classList.remove('on','pre');c.style.display=''}});
  $('#gx').classList.remove('on');$('#lb').classList.remove('on');try{$('#gvid').pause()}catch(_){}
  ch.classList.add('pre');fitCard(ch);requestAnimationFrame(()=>{if(CH[cur]===ch){ch.classList.add('on');fitCard(ch)}ch.classList.remove('pre')});
@@ -732,7 +745,7 @@ $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():d
 // auto play
 let auto=false,timer;
 function schedule(){clearTimeout(timer);if(!auto)return;const ms=CH[cur].id==='c-sergi'?14000:CH[cur].id==='c-rota'?12000:CH[cur].id.startsWith('c-p')?11000:9000;timer=setTimeout(()=>{if($('#gx').classList.contains('on')||$('#lb').classList.contains('on'))return;if(cur<CH.length-1)go(cur+1);else{auto=false;$('#auto').setAttribute('aria-pressed',false);$('#auto').innerHTML='<b>▶</b><span> Otomatik</span>'}},ms)}
-$('#auto').onclick=()=>{auto=!auto;$('#auto').setAttribute('aria-pressed',auto);$('#auto').innerHTML=auto?'<b>❚❚</b><span> Duraklat</span>':'<b>▶</b><span> Otomatik</span>';schedule()};
+$('#auto').onclick=()=>{auto=!auto;T('otomatik_dugmesi',{acik:auto});$('#auto').setAttribute('aria-pressed',auto);$('#auto').innerHTML=auto?'<b>❚❚</b><span> Duraklat</span>':'<b>▶</b><span> Otomatik</span>';schedule()};
 // ---------- müzik ----------
 const bgm=$('#bgm'),VOL=.03;let musOn=false,musUser=null,fadeT;
 const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const st=bgm.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{bgm.volume=st+(v-st)*k}catch(e){}if(k>=1){clearInterval(fadeT);done&&done()}},50)};
@@ -747,7 +760,7 @@ const h=location.hash.slice(1),hi=CH.findIndex(c=>c.id===h);
 const st=hi>=0?hi:0;const c0=CAM[CH[st].id];cam.t=[...c0.t];cam.d=c0.d+(st?40:0);cam.yaw=c0.yaw-(st?.8:0);cam.pitch=c0.pitch;tgt.t=[...c0.t];tgt.d=c0.d;tgt.yaw=c0.yaw;tgt.pitch=c0.pitch;
 go(st);requestAnimationFrame(loop);
 // Başla: müziği aç, otomatik akışı başlat
-$('#startbtn').onclick=()=>{musUser=true;musStart();auto=true;$('#auto').setAttribute('aria-pressed',true);$('#auto').innerHTML='<b>❚❚</b><span> Duraklat</span>';go(1)};
+$('#startbtn').onclick=()=>{T('basla_tiklandi');musUser=true;musStart();auto=true;$('#auto').setAttribute('aria-pressed',true);$('#auto').innerHTML='<b>❚❚</b><span> Duraklat</span>';go(1)};
 }
 </script>
 </body>
